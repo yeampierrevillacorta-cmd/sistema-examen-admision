@@ -1,0 +1,35 @@
+{
+  "name": "parallel-exam-evaluation",
+  "version": "1.0.0",
+  "description": "A parallel system for evaluating 50000 exams",
+  "private": true,
+  "scripts": {
+    "generate-data": "cd backend && python scripts/generar_examenes.py && python scripts/generar_claves.py",
+    "build-c": "cd src && mingw32-make",
+    "evaluate": "cd src && .\\evaluador.exe",
+    "setup-db": "cd backend && python setup_db.py",
+    "start": "npm run generate-data && npm run build-c && npm run evaluate",
+    "dev": "cd frontend && vite",
+    "build": "cd frontend && vite build",
+    "preview": "cd frontend && vite preview",
+    "server": "node backend/server.js"
+  },
+  "dependencies": {
+    "@headlessui/react": "^1.7.18",
+    "@heroicons/react": "^2.1.1",
+    "autoprefixer": "^10.4.17",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "pg": "^8.11.3",
+    "postcss": "^8.4.35",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tailwindcss": "^3.4.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "vite": "^5.1.0"
+  }
+}
